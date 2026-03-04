@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <title>Sodéa — Nos Produits</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --orange: #F15A22; --orange-dark: #C04010;
+        --cream: #FFF8F4; --dark: #1A0A00;
+        --gray: #9A7060; --card-bg: #FFF2EA;
+      }
+      body { background: var(--cream); color: var(--dark); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+      body::before { content:''; position:fixed; inset:0; background: radial-gradient(ellipse 60% 50% at 90% 10%, rgba(241,90,34,0.08) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 10% 90%, rgba(241,90,34,0.06) 0%, transparent 60%); pointer-events:none; z-index:0; }
+
+      nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:1rem 4vw; background:rgba(255,248,244,0.88); backdrop-filter:blur(14px); border-bottom:1px solid rgba(241,90,34,0.15); }
+      .nav-logo { display:flex; align-items:center; gap:0.7rem; text-decoration:none; }
+      .nav-logo img { height:44px; width:44px; object-fit:contain; }
+      .nav-logo-text { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:0.06em; color:var(--orange); }
+      .nav-links { display:flex; gap:2.5rem; list-style:none; }
+      .nav-links a { color:var(--gray); text-decoration:none; font-size:0.88rem; letter-spacing:0.08em; text-transform:uppercase; transition:color 0.25s; }
+      .nav-links a:hover, .nav-links a.active { color:var(--orange); }
+      @media(max-width:768px){ .nav-links{display:none;} }
+
+      .page-header { position:relative; z-index:1; padding:9rem 4vw 3rem; opacity:0; animation:fadeUp 0.8s 0.2s forwards; }
+      .section-tag { display:inline-block; font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); border:1px solid rgba(241,90,34,0.35); padding:0.3rem 0.9rem; margin-bottom:1.2rem; border-radius:2px; }
+      h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(3rem,7vw,6rem); color:var(--dark); line-height:1; }
+      .page-sub { margin-top:1rem; color:var(--gray); font-size:1rem; line-height:1.7; max-width:480px; }
+
+      .filters { position:relative; z-index:1; padding:0 4vw 3rem; display:flex; gap:0.8rem; flex-wrap:wrap; opacity:0; animation:fadeUp 0.8s 0.4s forwards; }
+      .filter-btn { padding:0.5rem 1.2rem; border:1px solid rgba(241,90,34,0.25); background:transparent; color:var(--gray); font-family:'DM Sans',sans-serif; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; border-radius:2px; transition:all 0.25s; }
+      .filter-btn:hover, .filter-btn.active { border-color:var(--orange); color:var(--orange); background:rgba(241,90,34,0.06); }
+
+      .products-section { position:relative; z-index:1; padding:0 4vw 6rem; }
+      .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; }
+
+      .product-card { border:1px solid rgba(241,90,34,0.12); background:var(--card-bg); overflow:hidden; border-radius:4px; transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s; opacity:0; animation:fadeUp 0.6s forwards; }
+      .product-card:hover { transform:translateY(-6px); border-color:var(--orange); box-shadow:0 12px 40px rgba(241,90,34,0.12); }
+      .product-card:nth-child(1){animation-delay:0.2s} .product-card:nth-child(2){animation-delay:0.35s} .product-card:nth-child(3){animation-delay:0.5s}
+
+      .product-img-wrap { height:220px; background:linear-gradient(135deg,#fff5f0,#ffe8dc); display:flex; align-items:center; justify-content:center; border-bottom:1px solid rgba(241,90,34,0.08); overflow:hidden; }
+      .product-img-wrap img { max-height:190px; max-width:100%; object-fit:contain; transition:transform 0.4s; }
+      .product-card:hover .product-img-wrap img { transform:scale(1.06); }
+      .img-placeholder { font-size:4rem; opacity:0.25; }
+
+      .product-body { padding:1.6rem; }
+      .product-ref { font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--orange); margin-bottom:0.5rem; }
+      .product-name { font-family:'Bebas Neue',sans-serif; font-size:1.55rem; color:var(--dark); margin-bottom:0.3rem; line-height:1.1; }
+      .product-volume { font-size:0.82rem; color:var(--gray); margin-bottom:1rem; }
+      .product-desc { font-size:0.88rem; color:var(--gray); line-height:1.65; margin-bottom:1.4rem; border-top:1px solid rgba(241,90,34,0.1); padding-top:1rem; }
+      .product-footer { display:flex; align-items:center; justify-content:space-between; }
+      .product-price { font-family:'Bebas Neue',sans-serif; font-size:1.9rem; color:var(--orange); }
+      .product-price span { font-family:'DM Sans',sans-serif; font-size:0.78rem; color:var(--gray); display:block; }
+      .badge { font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; padding:0.3rem 0.75rem; border:1px solid; border-radius:2px; }
+      .badge-soda { color:#cc3300; border-color:rgba(204,51,0,0.3); background:rgba(204,51,0,0.05); }
+      .badge-energy { color:#aa6600; border-color:rgba(170,102,0,0.3); background:rgba(170,102,0,0.05); }
+      .badge-sugar { color:#337744; border-color:rgba(51,119,68,0.3); background:rgba(51,119,68,0.05); }
+
+      .divider { position:relative; z-index:1; height:1px; background:linear-gradient(to right,transparent,rgba(241,90,34,0.3),transparent); margin:0 4vw; }
+      .bottom-links { position:relative; z-index:1; padding:3rem 4vw 5rem; display:flex; gap:1.2rem; flex-wrap:wrap; }
+      .btn-orange { display:inline-flex; align-items:center; gap:0.6rem; padding:0.9rem 2rem; background:var(--orange); color:#fff; text-decoration:none; font-size:0.85rem; letter-spacing:0.1em; text-transform:uppercase; transition:background 0.25s,transform 0.2s; border-radius:2px; }
+      .btn-orange:hover { background:var(--orange-dark); transform:translateY(-2px); }
+      .btn-outline { display:inline-flex; align-items:center; gap:0.5rem; padding:0.9rem 2rem; border:1.5px solid var(--orange); color:var(--orange); text-decoration:none; font-size:0.85rem; letter-spacing:0.1em; text-transform:uppercase; transition:background 0.25s,color 0.25s; border-radius:2px; }
+      .btn-outline:hover { background:var(--orange); color:#fff; }
+
+      footer { position:relative; z-index:1; border-top:1px solid rgba(241,90,34,0.15); padding:2rem 4vw; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; background:rgba(255,242,234,0.5); }
+      .footer-left { display:flex; align-items:center; gap:0.6rem; }
+      .footer-left img { height:32px; object-fit:contain; }
+      .footer-logo { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.06em; color:var(--orange); }
+      .footer-copy { font-size:0.78rem; color:var(--gray); }
+
+      @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="acceuil.html" class="nav-logo">
+        <img src="Logo_Sodea.png" alt="Logo Sodéa">
+        <span class="nav-logo-text">Sodéa</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="acceuil.html">Accueil</a></li>
+        <li><a href="Produits.html" class="active">Produits</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="page-header">
+      <div class="section-tag">Catalogue</div>
+      <h1>Nos Produits</h1>
+      <p class="page-sub">Commandez en grande quantité à des prix compétitifs. Disponible pour les professionnels.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active">Tous</button>
+      <button class="filter-btn">Sodas</button>
+      <button class="filter-btn">Énergisantes</button>
+      <button class="filter-btn">Sans sucres</button>
+    </div>
+
+    <div class="products-section">
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="Coca.png" alt="Coca-Cola" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <span class="img-placeholder" style="display:none">🥤</span>
+          </div>
+          <div class="product-body">
+            <div class="product-ref">#SD1</div>
+            <div class="product-name">Coca-Cola Classique</div>
+            <div class="product-volume">8 × 500 ml — PET</div>
+            <div class="product-desc">Un pack de 8 bouteilles de Coca-Cola classique de 500 ml en PET. Idéal pour restaurants et événements.</div>
+            <div class="product-footer">
+              <div class="product-price">7.80 CHF<span>le pack</span></div>
+              <div class="badge badge-soda">Soda</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="redbull.png" alt="Red Bull sans sucre" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <span class="img-placeholder" style="display:none">⚡</span>
+          </div>
+          <div class="product-body">
+            <div class="product-ref">#SR1</div>
+            <div class="product-name">Red Bull Sans Sucre</div>
+            <div class="product-volume">24 × 250 ml — Canettes</div>
+            <div class="product-desc">Un pack de 24 canettes de Red Bull sans sucre, énergisant. Parfait pour festivals et soirées.</div>
+            <div class="product-footer">
+              <div class="product-price">35.60 CHF<span>le pack</span></div>
+              <div class="badge badge-sugar">Sans sucre</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="Nocco.png" alt="Nocco Blood Orange" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <span class="img-placeholder" style="display:none">⚡</span>
+          </div>
+          <div class="product-body">
+            <div class="product-ref">#BE2</div>
+            <div class="product-name">Nocco Blood Orange</div>
+            <div class="product-volume">24 × 330 ml — Canettes</div>
+            <div class="product-desc">Pack de 24 canettes de Nocco Blood Orange, boisson énergisante. Incontournable pour vos stocks.</div>
+            <div class="product-footer">
+              <div class="product-price">58.90 CHF<span>le pack</span></div>
+              <div class="badge badge-energy">Énergisante</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="bottom-links">
+      <a href="Contact.html" class="btn-orange">Nous contacter →</a>
+      <a href="acceuil.html" class="btn-outline">← Retour à l'accueil</a>
+    </div>
+
+    <footer>
+      <div class="footer-left">
+        <img src="Logo_Sodea.png" alt="Logo Sodéa">
+        <span class="footer-logo">Sodéa</span>
+      </div>
+      <div class="footer-copy">© 2025 Sodéa — Tous droits réservés</div>
+    </footer>
+  </body>
+</html>

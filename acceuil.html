@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <title>Sodéa — Boissons en Gros</title>
+    <meta name="description" content="Sodéa, votre grossiste en boissons : sodas, sans sucres, énergisantes.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --orange:       #F15A22;
+        --orange-light: #FF7A40;
+        --orange-dark:  #C04010;
+        --cream:        #FFF8F4;
+        --dark:         #1A0A00;
+        --gray:         #9A7060;
+        --card-bg:      #FFF2EA;
+      }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        background-color: var(--cream);
+        color: var(--dark);
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 300;
+        overflow-x: hidden;
+      }
+
+      /* TEXTURE */
+      body::before {
+        content: '';
+        position: fixed; inset: 0;
+        background:
+          radial-gradient(ellipse 60% 50% at 90% 10%, rgba(241,90,34,0.08) 0%, transparent 60%),
+          radial-gradient(ellipse 50% 40% at 10% 90%, rgba(241,90,34,0.06) 0%, transparent 60%);
+        pointer-events: none; z-index: 0;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 1rem 4vw;
+        background: rgba(255,248,244,0.88);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(241,90,34,0.15);
+      }
+
+      .nav-logo {
+        display: flex; align-items: center; gap: 0.7rem;
+        text-decoration: none;
+      }
+      .nav-logo img { height: 44px; width: 44px; object-fit: contain; }
+      .nav-logo-text {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 1.8rem; letter-spacing: 0.06em;
+        color: var(--orange);
+      }
+
+      .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+      .nav-links a {
+        color: var(--gray); text-decoration: none;
+        font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase;
+        transition: color 0.25s;
+      }
+      .nav-links a:hover { color: var(--orange); }
+
+      /* ── HERO ── */
+      header {
+        position: relative; z-index: 1;
+        min-height: 100vh;
+        display: flex; flex-direction: column; justify-content: center;
+        padding: 0 4vw; padding-top: 6rem;
+      }
+
+      .hero-label {
+        font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--orange); margin-bottom: 1.2rem;
+        opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+      }
+
+      h1 {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: clamp(5rem, 14vw, 12rem);
+        line-height: 0.88; letter-spacing: -0.01em;
+        color: var(--dark);
+        opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+      }
+      h1 span { color: var(--orange); }
+
+      .hero-logo-big {
+        position: absolute; right: 4vw; top: 50%;
+        transform: translateY(-50%);
+        width: clamp(200px, 28vw, 420px);
+        opacity: 0; animation: fadeIn 1.2s 0.6s forwards;
+        filter: drop-shadow(0 20px 60px rgba(241,90,34,0.2));
+      }
+
+      .hero-sub {
+        margin-top: 2rem; max-width: 500px;
+        font-size: 1.05rem; line-height: 1.75; color: var(--gray);
+        opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+      }
+
+      .hero-cta {
+        display: inline-flex; align-items: center; gap: 0.7rem;
+        margin-top: 2.5rem; padding: 1rem 2.2rem;
+        background: var(--orange); color: #fff;
+        text-decoration: none; font-size: 0.88rem;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        transition: background 0.25s, transform 0.2s;
+        opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+        border-radius: 2px;
+      }
+      .hero-cta:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+      .hero-scroll {
+        position: absolute; bottom: 2.5rem; left: 4vw;
+        display: flex; align-items: center; gap: 0.8rem;
+        font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--gray);
+        opacity: 0; animation: fadeUp 1s 1.2s forwards;
+      }
+      .scroll-line { width: 40px; height: 1px; background: linear-gradient(to right, var(--orange), transparent); }
+
+      /* ── DIVIDER ── */
+      .divider {
+        position: relative; z-index: 1; height: 1px;
+        background: linear-gradient(to right, transparent, rgba(241,90,34,0.3), transparent);
+        margin: 0 4vw;
+      }
+
+      /* ── SECTIONS ── */
+      section { position: relative; z-index: 1; padding: 6rem 4vw; }
+
+      .section-tag {
+        display: inline-block; font-size: 0.72rem; letter-spacing: 0.2em;
+        text-transform: uppercase; color: var(--orange);
+        border: 1px solid rgba(241,90,34,0.35);
+        padding: 0.3rem 0.9rem; margin-bottom: 2rem;
+        border-radius: 2px;
+      }
+
+      h2 {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: clamp(2.4rem, 5vw, 4rem);
+        letter-spacing: 0.02em; color: var(--dark);
+        margin-bottom: 1.5rem; line-height: 1.05;
+      }
+
+      /* ── ABOUT ── */
+      .about-grid {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 4rem; align-items: start;
+      }
+
+      .about-text p {
+        font-size: 1rem; line-height: 1.85; color: var(--gray); margin-bottom: 1.2rem;
+      }
+      .about-text p strong { color: var(--dark); font-weight: 500; }
+
+      .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+      .stat-card {
+        border: 1px solid rgba(241,90,34,0.15);
+        background: var(--card-bg);
+        padding: 1.6rem 1.4rem; border-radius: 4px;
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+      .stat-card:hover {
+        border-color: var(--orange);
+        box-shadow: 0 4px 20px rgba(241,90,34,0.1);
+      }
+      .stat-num {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 2.6rem; color: var(--orange); line-height: 1; margin-bottom: 0.4rem;
+      }
+      .stat-label { font-size: 0.82rem; color: var(--gray); letter-spacing: 0.05em; }
+
+      /* ── PRODUCTS ── */
+      .products-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.2rem; margin-top: 2.5rem;
+      }
+
+      .product-card {
+        border: 1px solid rgba(241,90,34,0.12);
+        background: var(--card-bg);
+        padding: 2rem 1.5rem; border-radius: 4px;
+        transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      }
+      .product-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--orange);
+        box-shadow: 0 8px 30px rgba(241,90,34,0.12);
+      }
+      .product-icon { font-size: 2rem; margin-bottom: 1rem; }
+      .product-name {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 1.4rem; letter-spacing: 0.04em;
+        color: var(--dark); margin-bottom: 0.5rem;
+      }
+      .product-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+
+      .btn-orange {
+        display: inline-flex; align-items: center; gap: 0.6rem;
+        margin-top: 2.5rem; padding: 0.9rem 2rem;
+        background: var(--orange); color: #fff;
+        text-decoration: none; font-size: 0.85rem;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        transition: background 0.25s, transform 0.2s;
+        border-radius: 2px;
+      }
+      .btn-orange:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+      .btn-outline {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        margin-top: 2.5rem; padding: 0.9rem 2rem;
+        border: 1.5px solid var(--orange); color: var(--orange);
+        text-decoration: none; font-size: 0.85rem;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        transition: background 0.25s, color 0.25s;
+        border-radius: 2px;
+      }
+      .btn-outline:hover { background: var(--orange); color: #fff; }
+
+      /* ── CLIENTS ── */
+      .clients-row { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 2.5rem; }
+      .client-chip {
+        padding: 0.7rem 1.4rem;
+        border: 1px solid rgba(241,90,34,0.25);
+        background: var(--card-bg);
+        font-size: 0.88rem; color: var(--gray);
+        letter-spacing: 0.05em; border-radius: 2px;
+        transition: border-color 0.25s, color 0.25s;
+      }
+      .client-chip:hover { border-color: var(--orange); color: var(--dark); }
+
+      /* ── CONTACT ── */
+      .contact-box { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; max-width: 640px; }
+      .contact-box p { font-size: 1rem; line-height: 1.75; color: var(--gray); }
+
+      /* ── FOOTER ── */
+      footer {
+        position: relative; z-index: 1;
+        border-top: 1px solid rgba(241,90,34,0.15);
+        padding: 2rem 4vw;
+        display: flex; justify-content: space-between; align-items: center;
+        flex-wrap: wrap; gap: 1rem;
+        background: rgba(255,242,234,0.5);
+      }
+      .footer-left { display: flex; align-items: center; gap: 0.6rem; }
+      .footer-left img { height: 32px; object-fit: contain; }
+      .footer-logo {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 1.4rem; letter-spacing: 0.06em; color: var(--orange);
+      }
+      .footer-copy { font-size: 0.78rem; color: var(--gray); letter-spacing: 0.04em; }
+
+      /* ── ANIMATIONS ── */
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(22px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+
+      @media (max-width: 768px) {
+        .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+        .nav-links { display: none; }
+        h1 { font-size: clamp(4rem, 18vw, 6rem); }
+        .hero-logo-big { display: none; }
+        .stats-grid { grid-template-columns: 1fr 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- NAV -->
+    <nav>
+      <a href="acceuil.html" class="nav-logo">
+        <img src="Logo_Sodea.png" alt="Logo Sodéa">
+        <span class="nav-logo-text">Sodéa</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#presentation">À propos</a></li>
+        <li><a href="Produits.html">Produits</a></li>
+        <li><a href="#clients">Clients</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <header>
+      <p class="hero-label">Grossiste en boissons — Suisse</p>
+      <h1>Sodé<span>a</span></h1>
+      <img src="Logo_Sodea.png" alt="Logo Sodéa" class="hero-logo-big">
+      <p class="hero-sub">Votre partenaire de confiance pour l'approvisionnement en boissons en grande quantité. Sodas, sans sucres, énergisantes — aux meilleurs prix du marché.</p>
+      <a href="#presentation" class="hero-cta">Découvrir →</a>
+      <div class="hero-scroll">
+        <span class="scroll-line"></span>
+        Défiler
+      </div>
+    </header>
+
+    <div class="divider"></div>
+
+    <!-- PRÉSENTATION -->
+    <section id="presentation">
+      <div class="section-tag">À propos</div>
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>Présentation de l'entreprise</h2>
+          <p>Notre entreprise est spécialisée dans la <strong>vente de boissons en grande quantité</strong> à des prix raisonnables. Nous proposons une large gamme : sodas classiques comme le Pepsi, boissons sans sucres et boissons énergisantes.</p>
+          <p>Nous fonctionnons avec des <strong>fournisseurs sélectionnés</strong>, auprès desquels nous commandons en volume, et nous revendons exclusivement en grande quantité pour garantir des prix compétitifs.</p>
+          <p>En complément de nos boissons, nous proposons également des <strong>accessoires</strong> tels que des gobelets et des pailles pour accompagner vos commandes.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num">100+</div>
+            <div class="stat-label">Références de boissons</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">B2B</div>
+            <div class="stat-label">Vente exclusivement aux professionnels</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">Prix</div>
+            <div class="stat-label">Compétitifs grâce aux volumes</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">+</div>
+            <div class="stat-label">Accessoires inclus (gobelets, pailles)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- PRODUITS -->
+    <section id="produits">
+      <div class="section-tag">Notre gamme</div>
+      <h2>Produits</h2>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-icon">🥤</div>
+          <div class="product-name">Sodas</div>
+          <div class="product-desc">Pepsi, cola, limonades et autres classiques en packs volumétriques.</div>
+        </div>
+        <div class="product-card">
+          <div class="product-icon">💧</div>
+          <div class="product-name">Sans sucres</div>
+          <div class="product-desc">Alternatives légères et zéro calorie pour tous les profils de consommateurs.</div>
+        </div>
+        <div class="product-card">
+          <div class="product-icon">⚡</div>
+          <div class="product-name">Énergisantes</div>
+          <div class="product-desc">Boissons énergétiques pour dynamiser vos événements et soirées.</div>
+        </div>
+        <div class="product-card">
+          <div class="product-icon">🥛</div>
+          <div class="product-name">Accessoires</div>
+          <div class="product-desc">Gobelets, pailles et compléments pour une commande clé en main.</div>
+        </div>
+      </div>
+      <a href="Produits.html" class="btn-orange">Voir tous les produits →</a>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CLIENTS -->
+    <section id="clients">
+      <div class="section-tag">Qui nous fait confiance</div>
+      <h2>Nos clients</h2>
+      <p style="color:var(--gray); max-width:560px; line-height:1.75;">Nos clients principaux sont des restaurants et des organisateurs de festivals qui souhaitent commander en très grande quantité pour constituer leur stock.</p>
+      <div class="clients-row">
+        <div class="client-chip">🍽️ Restaurants</div>
+        <div class="client-chip">🎪 Festivals</div>
+        <div class="client-chip">🏟️ Événements</div>
+        <div class="client-chip">🏪 Revendeurs</div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-tag">Nous contacter</div>
+      <h2>Contact</h2>
+      <div class="contact-box">
+        <p>Une question sur nos produits, un devis ou une commande en volume ? Notre équipe est disponible pour vous accompagner.</p>
+        <a href="Contact.html" class="btn-outline">Accéder au formulaire de contact →</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-left">
+        <img src="Logo_Sodea.png" alt="Logo Sodéa">
+        <span class="footer-logo">Sodéa</span>
+      </div>
+      <div class="footer-copy">© 2025 Sodéa — Tous droits réservés</div>
+    </footer>
+
+  </body>
+</html>

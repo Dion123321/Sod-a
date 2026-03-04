@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <title>Sodéa — Contact</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --orange: #F15A22; --orange-dark: #C04010;
+        --cream: #FFF8F4; --dark: #1A0A00;
+        --gray: #9A7060; --card-bg: #FFF2EA;
+      }
+      body { background: var(--cream); color: var(--dark); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+      body::before { content:''; position:fixed; inset:0; background: radial-gradient(ellipse 60% 50% at 90% 10%, rgba(241,90,34,0.08) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 10% 90%, rgba(241,90,34,0.06) 0%, transparent 60%); pointer-events:none; z-index:0; }
+
+      nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:1rem 4vw; background:rgba(255,248,244,0.88); backdrop-filter:blur(14px); border-bottom:1px solid rgba(241,90,34,0.15); }
+      .nav-logo { display:flex; align-items:center; gap:0.7rem; text-decoration:none; }
+      .nav-logo img { height:44px; width:44px; object-fit:contain; }
+      .nav-logo-text { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:0.06em; color:var(--orange); }
+      .nav-links { display:flex; gap:2.5rem; list-style:none; }
+      .nav-links a { color:var(--gray); text-decoration:none; font-size:0.88rem; letter-spacing:0.08em; text-transform:uppercase; transition:color 0.25s; }
+      .nav-links a:hover, .nav-links a.active { color:var(--orange); }
+      @media(max-width:768px){ .nav-links{display:none;} }
+
+      .page-header { position:relative; z-index:1; padding:9rem 4vw 3rem; opacity:0; animation:fadeUp 0.8s 0.2s forwards; }
+      .section-tag { display:inline-block; font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); border:1px solid rgba(241,90,34,0.35); padding:0.3rem 0.9rem; margin-bottom:1.2rem; border-radius:2px; }
+      h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(3rem,7vw,6rem); color:var(--dark); line-height:1; }
+      .page-sub { margin-top:1rem; color:var(--gray); font-size:1rem; line-height:1.7; max-width:480px; }
+
+      /* ── CONTACT LAYOUT ── */
+      .contact-section { position:relative; z-index:1; padding:2rem 4vw 6rem; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+      @media(max-width:768px){ .contact-section{grid-template-columns:1fr; gap:2.5rem;} }
+
+      .info-cards { display:flex; flex-direction:column; gap:1.2rem; }
+
+      .info-card { display:flex; align-items:flex-start; gap:1.2rem; border:1px solid rgba(241,90,34,0.12); background:var(--card-bg); padding:1.6rem; border-radius:4px; opacity:0; animation:fadeUp 0.6s forwards; transition:border-color 0.3s,transform 0.3s,box-shadow 0.3s; }
+      .info-card:hover { border-color:var(--orange); transform:translateX(5px); box-shadow:0 4px 20px rgba(241,90,34,0.1); }
+      .info-card:nth-child(1){animation-delay:0.3s} .info-card:nth-child(2){animation-delay:0.45s} .info-card:nth-child(3){animation-delay:0.6s}
+
+      .info-icon { font-size:1.8rem; line-height:1; flex-shrink:0; margin-top:0.1rem; }
+      .info-label { font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); margin-bottom:0.4rem; }
+      .info-value { font-size:1rem; color:var(--dark); font-weight:400; line-height:1.5; }
+      .info-value a { color:var(--dark); text-decoration:none; transition:color 0.25s; }
+      .info-value a:hover { color:var(--orange); }
+
+      .map-wrap { opacity:0; animation:fadeUp 0.8s 0.5s forwards; }
+      .map-label { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--orange); margin-bottom:1rem; }
+      .map-box { border:1px solid rgba(241,90,34,0.15); overflow:hidden; border-radius:4px; position:relative; }
+      .map-box iframe { width:100%; height:340px; display:block; border:none; opacity:0.9; }
+      .map-overlay { position:absolute; bottom:0; left:0; right:0; padding:1rem 1.2rem; background:linear-gradient(to top,rgba(255,248,244,0.95),transparent); font-size:0.82rem; color:var(--gray); pointer-events:none; }
+
+      .divider { position:relative; z-index:1; height:1px; background:linear-gradient(to right,transparent,rgba(241,90,34,0.3),transparent); margin:0 4vw; }
+      .bottom-links { position:relative; z-index:1; padding:3rem 4vw 5rem; display:flex; gap:1.2rem; flex-wrap:wrap; }
+      .btn-orange { display:inline-flex; align-items:center; gap:0.6rem; padding:0.9rem 2rem; background:var(--orange); color:#fff; text-decoration:none; font-size:0.85rem; letter-spacing:0.1em; text-transform:uppercase; transition:background 0.25s,transform 0.2s; border-radius:2px; }
+      .btn-orange:hover { background:var(--orange-dark); transform:translateY(-2px); }
+      .btn-outline { display:inline-flex; align-items:center; gap:0.5rem; padding:0.9rem 2rem; border:1.5px solid var(--orange); color:var(--orange); text-decoration:none; font-size:0.85rem; letter-spacing:0.1em; text-transform:uppercase; transition:background 0.25s,color 0.25s; border-radius:2px; }
+      .btn-outline:hover { background:var(--orange); color:#fff; }
+
+      footer { position:relative; z-index:1; border-top:1px solid rgba(241,90,34,0.15); padding:2rem 4vw; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; background:rgba(255,242,234,0.5); }
+      .footer-left { display:flex; align-items:center; gap:0.6rem; }
+      .footer-left img { height:32px; object-fit:contain; }
+      .footer-logo { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.06em; color:var(--orange); }
+      .footer-copy { font-size:0.78rem; color:var(--gray); }
+
+      @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="acceuil.html" class="nav-logo">
+        <img src="Logo_Sodea.png" alt="Logo Sodéa">
+        <span class="nav-logo-text">Sodéa</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="acceuil.html">Accueil</a></li>
+        <li><a href="Produits.html">Produits</a></li>
+        <li><a href="Contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="page-header">
+      <div class="section-tag">Nous joindre</div>
+      <h1>Contact</h1>
+      <p class="page-sub">Une question, un devis ou une commande en volume ? Retrouvez toutes nos coordonnées ci-dessous.</p>
+    </div>
+
+    <div class="contact-section">
+      <div class="info-cards">
+
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Adresse</div>
+            <div class="info-value">Route de Neuchâtel 7</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">✉️</div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value"><a href="mailto:dion.loxhaj@esclaneuveville.ch">dion.loxhaj@esclaneuveville.ch</a></div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">Téléphone</div>
+            <div class="info-value"><a href="tel:+11234567890">+123-456-7890</a></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="map-wrap">
+        <div class="map-label">Notre localisation</div>
+        <div class="map-box">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2742.5!2d6.9755!3d46.9798!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sRoute+de+Neuch%C3%A2tel+7%2C+La+Neuveville!5e0!3m2!1sfr!2sch!4v1680000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-overlay">Route de Neuchâtel 7 — La Neuveville, Suisse</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="bottom-links">
+      <a href="Produits.html" class="btn-orange">Voir nos produits →</a>
+      <a href="acceuil.html" class="btn-outline">← Retour à l'accueil</a>
+    </div>
+
+    <footer>
+      <div class="footer-left">
+        <img src="Logo_Sodea.png" alt="Logo Sodéa">
+        <span class="footer-logo">Sodéa</span>
+      </div>
+      <div class="footer-copy">© 2025 Sodéa — Tous droits réservés</div>
+    </footer>
+  </body>
+</html>
